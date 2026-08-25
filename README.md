@@ -249,7 +249,25 @@ The production application is connected to the GitHub repository and can be auto
 
 ## 📸 Screenshots
 
-Screenshots of the application can be added here to showcase the dashboard, transaction management, reports, authentication, and dark mode.
+### Dashboard
+
+![FinTrack Dashboard](screenshots/dashboard.png)
+
+### Transactions
+
+![FinTrack Transactions](screenshots/transactions.png)
+
+### Reports
+
+![FinTrack Reports](screenshots/reports.png)
+
+### Settings & Dark Mode
+
+![FinTrack Settings](screenshots/settings.png)
+
+### Authentication
+
+![FinTrack Login](screenshots/login-dark.png)
 
 ## 🎯 Project Goals
 
