@@ -1,0 +1,120 @@
+<div class="table-responsive">
+
+  @if (transactions.length === 0) {
+
+    <div class="text-center py-5">
+
+      <div class="fs-1 mb-3">
+        💸
+      </div>
+
+      <h5 class="fw-bold">
+        No transactions found
+      </h5>
+
+      <p class="text-muted mb-0">
+        Try changing your search or filters.
+      </p>
+
+    </div>
+
+  } @else {
+
+    <table class="table align-middle mb-0">
+
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (transaction of transactions; track transaction.id) {
+
+          <tr>
+
+            <td>
+              <strong>
+                {{ transaction.title }}
+              </strong>
+            </td>
+
+            <td>
+              <span class="category-badge">
+                {{ transaction.category }}
+              </span>
+            </td>
+
+            <td>
+              {{ transaction.date }}
+            </td>
+
+            <td>
+
+              <span
+                class="transaction-type"
+                [class.income-type]="transaction.type === 'income'"
+                [class.expense-type]="transaction.type === 'expenses'">
+
+                <span class="me-1">
+                  {{ transaction.type === 'income' ? '↑' : '↓' }}
+                </span>
+
+                {{ transaction.type === 'income' ? 'Income' : 'Expenses' }}
+
+              </span>
+
+            </td>
+
+            <td>
+
+              <strong
+                [class.income-amount]="transaction.type === 'income'"
+                [class.expense-amount]="transaction.type === 'expenses'">
+
+                {{ transaction.type === 'income' ? '+' : '-' }}
+                ₹{{ transaction.amount | number }}
+
+              </strong>
+
+            </td>
+
+            <td>
+
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary me-2"
+                (click)="editTransaction(transaction)">
+
+                ✏️ Edit
+
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                (click)="deleteTransaction(transaction.id)">
+
+                🗑️ Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  }
+
+</div>

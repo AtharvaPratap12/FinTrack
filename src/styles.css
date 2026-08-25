@@ -1,1 +1,144 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global FinTrack styles */
+
+html.dark-mode {
+  background-color: #121212;
+}
+
+html.dark-mode body {
+  background-color: #121212;
+  color: #f8f9fa;
+}
+
+html.dark-mode .main-content {
+  background-color: #121212;
+}
+
+html.dark-mode .navbar {
+  background-color: #1e1e1e !important;
+  border-color: #343a40 !important;
+}
+
+html.dark-mode .card {
+  background-color: #1e1e1e;
+  color: #f8f9fa;
+}
+
+html.dark-mode .text-muted {
+  color: #adb5bd !important;
+}
+
+html.dark-mode .form-control,
+html.dark-mode .form-select {
+  background-color: #2b2b2b;
+  border-color: #495057;
+  color: #f8f9fa;
+}
+
+html.dark-mode .form-control::placeholder {
+  color: #adb5bd;
+}
+
+html.dark-mode .table {
+  --bs-table-bg: #1e1e1e;
+  --bs-table-color: #f8f9fa;
+  --bs-table-border-color: #343a40;
+
+  color: #f8f9fa;
+  background-color: #1e1e1e;
+}
+
+html.dark-mode .table > :not(caption) > * > * {
+  background-color: #1e1e1e;
+  color: #f8f9fa;
+  border-bottom-color: #343a40;
+}
+
+html.dark-mode .table th {
+  color: #adb5bd;
+}
+
+html.dark-mode .table tbody tr:hover > * {
+  background-color: #2b2b2b;
+}
+
+html.dark-mode .category-badge {
+  background-color: #343a40;
+  color: #dee2e6;
+}
+
+html.dark-mode .btn-light {
+  background-color: #343a40;
+  border-color: #495057;
+  color: #f8f9fa;
+}
+
+/* =========================
+   Navbar Dropdowns - Dark Mode
+   ========================= */
+
+html.dark-mode .notification-btn {
+  background-color: #343a40 !important;
+  border-color: #495057 !important;
+  color: #f8f9fa !important;
+}
+
+html.dark-mode .notification-dropdown {
+  background-color: #1e1e1e !important;
+  border-color: #343a40 !important;
+  color: #f8f9fa !important;
+}
+
+html.dark-mode .notification-header {
+  border-bottom-color: #343a40 !important;
+  color: #f8f9fa !important;
+}
+
+html.dark-mode .notification-item {
+  border-bottom-color: #343a40 !important;
+  color: #f8f9fa !important;
+}
+
+html.dark-mode .notification-item:hover {
+  background-color: #2b2b2b !important;
+}
+
+html.dark-mode .notification-item .text-muted {
+  color: #adb5bd !important;
+}
+
+
+/* Profile */
+
+html.dark-mode .profile-button {
+  color: #f8f9fa !important;
+}
+
+html.dark-mode .profile-button:hover {
+  background-color: #343a40 !important;
+}
+
+html.dark-mode .profile-dropdown {
+  background-color: #1e1e1e !important;
+  border-color: #343a40 !important;
+  color: #f8f9fa !important;
+}
+
+html.dark-mode .profile-dropdown-header {
+  color: #f8f9fa !important;
+}
+
+html.dark-mode .profile-dropdown-header .text-muted {
+  color: #adb5bd !important;
+}
+
+html.dark-mode .profile-menu-item {
+  color: #f8f9fa !important;
+}
+
+html.dark-mode .profile-menu-item:hover {
+  background-color: #2b2b2b !important;
+}
+
+html.dark-mode .dropdown-divider {
+  background-color: #343a40 !important;
+}

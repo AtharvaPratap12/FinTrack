@@ -1,0 +1,47 @@
+.app-layout {
+  min-height: 100vh;
+}
+
+.main-content {
+  margin-left: 240px;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+
+@media (max-width: 768px) {
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+
+    position: fixed;
+    top: 12px;
+    left: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2000;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #212529;
+    color: white;
+
+    font-size: 20px;
+  }
+
+}

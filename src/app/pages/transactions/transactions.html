@@ -1,0 +1,287 @@
+<div class="container-fluid py-4">
+
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+      <small class="text-uppercase text-muted fw-bold">
+        FinTrack
+      </small>
+
+      <h2 class="fw-bold mb-1">
+        Transactions
+      </h2>
+
+      <p class="text-muted mb-0">
+        Manage your income and expenses.
+      </p>
+    </div>
+
+    <button 
+    type="button"
+    class="btn btn-dark"
+    (click) = "toggleTransactionForm()">
+
+      {{ showTransactionForm ? '✕ Close' : '+ Add Transaction' }}
+
+    </button>
+
+  </div>
+
+   @if (showTransactionForm) {
+
+  <div class="card border-0 shadow-sm mb-4">
+
+  <div class="card-body">
+
+    <h5 class="fw-bold mb-4">
+      Add Transaction
+    </h5>
+
+    <form [formGroup]="transactionForm" (ngSubmit)="addTransactions()">
+
+      <div class="row g-3">
+
+        <!-- Title -->
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Title
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            formControlName="title"
+            placeholder="e.g. Grocery Shopping">
+
+          @if (transactionForm.controls.title.touched &&
+               transactionForm.controls.title.invalid) {
+
+            <small class="text-danger">
+              Title is required.
+            </small>
+
+          }
+
+        </div>
+
+
+        <!-- Amount -->
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Amount
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            formControlName="amount"
+            placeholder="Enter amount">
+
+          @if (transactionForm.controls.amount.touched &&
+               transactionForm.controls.amount.invalid) {
+
+            <small class="text-danger">
+              Amount must be greater than 0.
+            </small>
+
+          }
+
+        </div>
+
+
+        <!-- Type -->
+        <div class="col-md-4">
+
+          <label class="form-label">
+            Type
+          </label>
+
+          <select
+            class="form-select"
+            formControlName="type">
+
+            <option value="expenses">
+              Expense
+            </option>
+
+            <option value="income">
+              Income
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Category -->
+        <div class="col-md-4">
+
+          <label class="form-label">
+            Category
+          </label>
+
+          <select
+            class="form-select"
+            formControlName="category">
+
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Salary">Salary</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Other">Other</option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Date -->
+        <div class="col-md-4">
+
+          <label class="form-label">
+            Date
+          </label>
+
+          <input
+            type="date"
+            class="form-control"
+            formControlName="date">
+
+          @if (transactionForm.controls.date.touched &&
+               transactionForm.controls.date.invalid) {
+
+            <small class="text-danger">
+              Date is required.
+            </small>
+
+          }
+
+        </div>
+
+      </div>
+
+
+      <div class="mt-4">
+
+        <button
+  type="submit"
+  class="btn btn-dark">
+
+  {{ editingTransactionId !== null
+      ? 'Update Transaction'
+      : 'Add Transaction' }}
+
+</button>
+
+@if (editingTransactionId !== null) {
+
+  <button
+    type="button"
+    class="btn btn-outline-secondary ms-2"
+    (click)="cancelEdit()">
+
+    Cancel
+
+  </button>
+
+}
+
+        
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+}
+
+
+  <!-- Filters -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search transactions..."
+            [(ngModel)] = "searchText"
+            (input) = "applyFilters()">
+
+        </div>
+
+        <div class="col-md-3">
+
+          <select
+              class="form-select"
+              [(ngModel)]="selectedCategory"
+              (change)="applyFilters()">
+
+              <option value="All">
+                All Categories
+              </option>
+
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Salary">Salary</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Other">Other</option>
+
+          </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <select class="form-select"
+                  [(ngModel)] = "selectedType"
+                  (change) = "applyFilters()">
+
+            <option value="All" >All Types</option>
+            <option value="income" >Income</option>
+            <option value="expenses" >Expense</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  
+  <!-- Transactions List -->
+<div class="card border-0 shadow-sm">
+
+  <div class="card-body">
+
+    <app-transactions-list
+      [transactions]="filteredTransactions"
+      (edit)="editTransaction($event)"
+      (delete)="deleteTransaction($event)">
+    </app-transactions-list>
+
+  </div>
+
+</div>
+
+</div>

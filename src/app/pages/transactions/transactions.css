@@ -1,0 +1,94 @@
+.category-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #f1f3f5;
+  color: #495057;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.income-badge {
+  background-color: #d1e7dd;
+  color: #146c43;
+}
+
+.expense-badge {
+  background-color: #f8d7da;
+  color: #b02a37;
+}
+
+.income-amount {
+  color: #198754;
+}
+
+.expense-amount {
+  color: #dc3545;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6c757d;
+  white-space: nowrap;
+}
+
+.table td {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+
+  .table {
+    min-width: 800px;
+  }
+
+}
+.transaction-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.income-type {
+  background-color: #d1e7dd;
+  color: #146c43;
+}
+
+.expense-type {
+  background-color: #f8d7da;
+  color: #b02a37;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #f1f3f5;
+  color: #495057;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.income-amount {
+  color: #198754;
+}
+
+.expense-amount {
+  color: #dc3545;
+}
+
+.table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}

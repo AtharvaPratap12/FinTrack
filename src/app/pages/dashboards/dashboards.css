@@ -1,0 +1,30 @@
+@media (max-width: 768px) {
+
+  .dashboard {
+    padding: 20px;
+  }
+
+}
+
+.transaction-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.income-icon {
+  background-color: #d1e7dd;
+  color: #198754;
+}
+
+.expense-icon {
+  background-color: #f8d7da;
+  color: #dc3545;
+}

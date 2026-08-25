@@ -1,0 +1,196 @@
+<div class="container-fluid py-4">
+
+  <!-- Header -->
+  <div class="mb-4">
+
+    <small class="text-uppercase text-muted fw-bold">
+      FinTrack
+    </small>
+
+    <h2 class="fw-bold mb-1">
+      Reports
+    </h2>
+
+    <p class="text-muted mb-0">
+      Understand your financial activity.
+    </p>
+
+  </div>
+
+
+  <!-- Summary Cards -->
+  <div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+
+      <div class="card border-0 shadow-sm h-100">
+
+        <div class="card-body p-4">
+
+          <p class="text-muted mb-2">
+            Total Income
+          </p>
+
+          <h3 class="fw-bold text-success">
+            ₹{{ totalIncome | number }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+      <div class="card border-0 shadow-sm h-100">
+
+        <div class="card-body p-4">
+
+          <p class="text-muted mb-2">
+            Total Expenses
+          </p>
+
+          <h3 class="fw-bold text-danger">
+            ₹{{ totalExpenses | number }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+      <div class="card border-0 shadow-sm h-100">
+
+        <div class="card-body p-4">
+
+          <p class="text-muted mb-2">
+            Current Balance
+          </p>
+
+          <h3 class="fw-bold">
+            ₹{{ balance | number }}
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Expense Categories -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+      <div class="mb-4">
+
+        <small class="text-uppercase text-muted fw-bold">
+          Spending
+        </small>
+
+        <h4 class="fw-bold mb-0">
+          Expenses by Category
+        </h4>
+
+      </div>
+
+
+      @for (item of expensesCategories; track item.category) {
+
+        <div class="mb-4">
+
+          <div class="d-flex justify-content-between mb-2">
+
+            <span class="fw-semibold">
+              {{ item.category }}
+            </span>
+
+            <strong>
+              ₹{{ item.amount | number }}
+            </strong>
+
+          </div>
+
+          <div class="progress" style="height: 8px;">
+
+            <div
+              class="progress-bar"
+              role="progressbar"
+              [style.width.%]="(item.amount / totalExpenses) * 100">
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+
+  <!-- Transaction Summary -->
+  <div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4">
+
+      <small class="text-uppercase text-muted fw-bold">
+        Overview
+      </small>
+
+      <h4 class="fw-bold mb-4">
+        Financial Summary
+      </h4>
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+          <div class="d-flex justify-content-between">
+
+            <span class="text-muted">
+              Total Transactions
+            </span>
+
+            <strong>
+              {{ transactions.length }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6 mb-3">
+
+          <div class="d-flex justify-content-between">
+
+            <span class="text-muted">
+              Average Expense
+            </span>
+
+            <strong>
+               ₹{{ averageExpenses | number }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

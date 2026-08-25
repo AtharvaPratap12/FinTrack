@@ -1,0 +1,115 @@
+<div class="container-fluid py-4">
+
+  <!-- Header -->
+  <div class="mb-4">
+
+    <small class="text-uppercase text-muted fw-bold">
+      FinTrack
+    </small>
+
+    <h2 class="fw-bold mb-1">
+      Settings
+    </h2>
+
+    <p class="text-muted mb-0">
+      Customize your FinTrack experience.
+    </p>
+
+  </div>
+
+
+  <!-- Appearance -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+      <h5 class="fw-bold mb-1">
+        Appearance
+      </h5>
+
+      <p class="text-muted mb-4">
+        Choose how FinTrack looks.
+      </p>
+
+
+      <div class="d-flex justify-content-between align-items-center">
+
+        <div>
+
+          <h6 class="fw-semibold mb-1">
+            🌙 Dark Mode
+          </h6>
+
+          <small class="text-muted">
+            Use a darker theme throughout the application.
+          </small>
+
+        </div>
+
+
+        <div class="form-check form-switch">
+
+          <input
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="darkModeSwitch"
+            [checked]="darkMode"
+            (change)="toggleDarkMode()">
+
+          <label
+            class="form-check-label"
+            for="darkModeSwitch">
+
+            {{ darkMode ? 'On' : 'Off' }}
+
+          </label>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Account -->
+  <div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4">
+
+      <h5 class="fw-bold mb-1">
+        Account
+      </h5>
+
+      <p class="text-muted mb-4">
+        Your FinTrack account information.
+      </p>
+
+
+      <div class="d-flex align-items-center gap-3">
+
+        <div class="settings-avatar">
+          A
+        </div>
+
+        <div>
+
+          <h6 class="fw-semibold mb-1">
+            Atharva
+          </h6>
+
+          <small class="text-muted">
+            Personal Account
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

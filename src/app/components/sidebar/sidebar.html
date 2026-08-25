@@ -1,0 +1,51 @@
+<div 
+class="sidebar d-flex flex-column p-3 bg-dark text-white"
+[class.sidebar-open] = "menuOpen">
+
+  <div class="mb-4">
+    <h4 class="fw-bold mb-0">FinTrack</h4>
+    <small class="text-secondary">Personal Finance</small>
+  </div>
+
+  <ul class="nav nav-pills flex-column gap-2">
+
+    <li class="nav-item">
+      <a class="nav-link text-white" 
+         routerLink="/dashboard"
+         routerLinkActive="active"
+         [routerLinkActiveOptions] = "{ exact: true }">
+        🏠 Dashboard
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link text-white"
+       routerLink="/transactions"
+       routerLinkActive = "active">
+        💳 Transactions
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link text-white" 
+      routerLink="/reports"
+      routerLinkActive = 'active'>
+        📊 Reports
+      </a>
+    </li>
+
+  </ul>
+
+  <div class="mt-auto">
+
+    <a 
+    class="nav-link text-white" 
+    routerLink="/settings"
+    routerLinkActive="active"
+    (click)="closeSidebar()">
+      ⚙️ Settings
+    </a>
+
+  </div>
+
+</div>
