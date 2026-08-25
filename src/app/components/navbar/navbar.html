@@ -135,13 +135,13 @@
         (click)="toggleProfile()">
 
         <div class="avatar">
-          A
+          {{ userInitial }}
         </div>
 
         <div class="profile-info d-none d-md-block">
 
           <small class="fw-semibold">
-            Atharva
+            {{ userName }}
           </small>
 
           <br>
@@ -166,13 +166,13 @@
           <div class="profile-dropdown-header">
 
             <div class="avatar">
-              A
+              {{ userInitial }}
             </div>
 
             <div>
 
               <strong>
-                Atharva
+                {{ userName }}
               </strong>
 
               <small class="text-muted d-block">
@@ -188,7 +188,7 @@
 
 
           <a
-            routerLink="/settings"
+            routerLink="/profile"
             class="profile-menu-item"
             (click)="showProfile = false">
 

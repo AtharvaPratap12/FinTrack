@@ -1,11 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { NotificationService, Notification } from '../../services/notifications';
 import { AuthService } from '../../services/auth';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
+import { filter } from 'rxjs';
+
 
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [RouterLink, DatePipe],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css'
 })
@@ -14,12 +18,23 @@ export class Navbar {
   notifications: Notification[] = [];
   showNotifications = false;
   showProfile = false;
+  userName = '';
+  userInitial = '';
 
   constructor(
     private notificationService: NotificationService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {
+
+    this.loadUser();
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    )
+    .subscribe(() => {
+      this.loadUser();
+    })
 
     this.notifications =
       this.notificationService.getNotifications();
@@ -67,6 +82,15 @@ export class Navbar {
 
     await this.router.navigate(['/login']);
 
+  }
+
+  async loadUser(): Promise<void> {
+    const user = await this.authService.getCurrentUser();
+    this.userName = user?.displayName ?? 'User';
+    this.userInitial = 
+      this.userName.charAt(0).toUpperCase();
+
+    this.cdr.detectChanges();
   }
 
 }

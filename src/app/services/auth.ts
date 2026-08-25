@@ -4,7 +4,9 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
-  User
+  User,
+  updateProfile,
+  sendPasswordResetEmail
 } from 'firebase/auth';
 
 import { auth } from '../../firebase.config';
@@ -24,13 +26,17 @@ export class AuthService {
 
   }
 
-  async signUp(email: string, password: string): Promise<User> {
+  async signUp(name: string,email: string, password: string): Promise<User> {
 
     const result = await createUserWithEmailAndPassword(
       auth,
       email,
       password
     );
+
+    await updateProfile(result.user, {
+      displayName: name
+    })
 
     this.currentUser = result.user;
 
@@ -70,6 +76,14 @@ export class AuthService {
 
     return this.currentUser;
 
+  }
+
+  async resetPassword(email: string): Promise<void> {
+
+    await sendPasswordResetEmail(
+      auth,
+      email
+    );
   }
 
 }

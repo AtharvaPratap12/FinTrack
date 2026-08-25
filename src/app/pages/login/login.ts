@@ -61,4 +61,35 @@ export class Login {
 
   }
 
+  async forgotPassword(): Promise<void> {
+
+  if (!this.email) {
+    this.errorMessage = 'Please enter your email address first.';
+    return;
+  }
+
+  this.errorMessage = '';
+
+  try {
+
+    await this.authService.resetPassword(this.email);
+
+    this.errorMessage =
+      'Password reset email sent. Check your inbox.';
+
+  } catch (error: any) {
+
+    if (error.code === 'auth/invalid-email') {
+      this.errorMessage = 'Please enter a valid email address.';
+    } else if (error.code === 'auth/user-not-found') {
+      this.errorMessage = 'No account found with this email.';
+    } else {
+      this.errorMessage =
+        'Unable to send password reset email. Please try again.';
+    }
+
+  }
+
+}
+
 }

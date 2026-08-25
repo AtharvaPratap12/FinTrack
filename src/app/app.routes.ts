@@ -6,6 +6,7 @@ import { Setting } from './pages/setting/setting';
 import { Login } from './pages/login/login';
 import { Signup } from './pages/signup/signup';
 import { authGuard } from './guards/auth.guard';
+import { Profile } from './pages/profile/profile';
 
 export const routes: Routes = [
     {path:'', redirectTo: 'dashboard', pathMatch: 'full'},
@@ -17,6 +18,7 @@ export const routes: Routes = [
     {path: 'transactions', component: Transactions, canActivate:[authGuard]},
     {path: 'reports', component: Report, canActivate:[authGuard]},
     {path: 'settings', component: Setting, canActivate:[authGuard]},
+    {path: 'profile', component: Profile, canActivate:[authGuard]}
     
 
 ];

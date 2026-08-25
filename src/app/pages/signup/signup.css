@@ -1,25 +1,18 @@
 .auth-page {
   min-height: 100vh;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 20px;
-
   background: #f5f7fb;
 }
 
 .auth-card {
   width: 100%;
   max-width: 420px;
-
   padding: 35px;
-
   background: white;
-
   border-radius: 14px;
-
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
@@ -44,20 +37,15 @@
 
 .form-group label {
   display: block;
-
   margin-bottom: 7px;
-
   font-weight: 600;
 }
 
 .form-group input {
   width: 100%;
-
   padding: 11px 12px;
-
   border: 1px solid #ced4da;
   border-radius: 8px;
-
   outline: none;
   box-sizing: border-box;
 }
@@ -68,17 +56,12 @@
 
 button {
   width: 100%;
-
   padding: 11px;
-
   border: none;
   border-radius: 8px;
-
   background: #212529;
   color: white;
-
   font-weight: 600;
-
   cursor: pointer;
 }
 
@@ -89,29 +72,86 @@ button:disabled {
 
 .error-message {
   margin-bottom: 15px;
-
   padding: 10px;
-
   border-radius: 7px;
-
   background: #f8d7da;
   color: #842029;
-
   font-size: 14px;
 }
 
 .auth-footer {
   margin-top: 22px;
-
   text-align: center;
-
   font-size: 14px;
 }
 
 .auth-footer a {
   margin-left: 5px;
-
   font-weight: 600;
-
   text-decoration: none;
+}
+
+
+/* =========================
+   Dark Mode
+   ========================= */
+
+:host-context(.dark-mode) .auth-page {
+  background: #121212;
+}
+
+:host-context(.dark-mode) .auth-card {
+  background: #1f1f1f;
+  color: #f5f5f5;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+:host-context(.dark-mode) .auth-header h1 {
+  color: #f5f5f5;
+}
+
+:host-context(.dark-mode) .auth-header p {
+  color: #b0b0b0;
+}
+
+:host-context(.dark-mode) .form-group label {
+  color: #e5e5e5;
+}
+
+:host-context(.dark-mode) .form-group input {
+  background: #2a2a2a;
+  color: #f5f5f5;
+  border-color: #444;
+}
+
+:host-context(.dark-mode) .form-group input::placeholder {
+  color: #999;
+}
+
+:host-context(.dark-mode) .form-group input:focus {
+  border-color: #6c63ff;
+}
+
+:host-context(.dark-mode) .auth-footer {
+  color: #b0b0b0;
+}
+
+:host-context(.dark-mode) .auth-footer a {
+  color: #7c73ff;
+}
+
+:host-context(.dark-mode) .error-message {
+  background: #3a1f22;
+  color: #ffb3b8;
+}
+
+/* Prevent browser autofill from changing input colors */
+:host-context(.dark-mode) .form-group input:-webkit-autofill,
+:host-context(.dark-mode) .form-group input:-webkit-autofill:hover,
+:host-context(.dark-mode) .form-group input:-webkit-autofill:focus,
+:host-context(.dark-mode) .form-group input:-webkit-autofill:active {
+  -webkit-text-fill-color: #f5f5f5;
+  -webkit-box-shadow: 0 0 0px 1000px #2a2a2a inset;
+  box-shadow: 0 0 0px 1000px #2a2a2a inset;
+  transition: background-color 5000s ease-in-out 0s;
 }

@@ -11,6 +11,7 @@ import { AuthService } from '../../services/auth';
 })
 export class Signup {
 
+  name = '';
   email = '';
   password = '';
   confirmPassword = '';
@@ -25,7 +26,7 @@ export class Signup {
 
   async signup(): Promise<void> {
 
-    if (!this.email || !this.password || !this.confirmPassword) {
+    if (!this.name || !this.email || !this.password || !this.confirmPassword) {
       this.errorMessage = 'Please fill in all fields.';
       return;
     }
@@ -46,6 +47,7 @@ export class Signup {
     try {
 
       await this.authService.signUp(
+        this.name,
         this.email,
         this.password
       );
